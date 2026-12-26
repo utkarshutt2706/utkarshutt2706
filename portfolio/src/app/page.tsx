@@ -1,27 +1,31 @@
-import Achievements from '@/components/Achievements';
+import About from '@/components/About';
 import Contact from '@/components/Contact';
-import Footer from '@/components/Footer';
+import CursorOrigin from '@/components/CursorOrigin';
 import Hero from '@/components/Hero';
-import Navbar from '@/components/Navbar';
-import Projects from '@/components/Projects';
-import Skills from '@/components/Skills';
+import Project from '@/components/Project';
+import Rail from '@/components/Rail';
+import Timeline from '@/components/Timeline';
+import Tools from '@/components/Tools';
+import { PROJECTS } from '@/data';
 
 export default function Portfolio() {
     return (
-        <div style={{ background: '#0A0A0F', minHeight: '100vh' }}>
-            {/* Fixed navigation */}
-            <Navbar />
-
-            {/* Page sections — order matches nav */}
+        <>
+            <a className='skip' href='#umang'>
+                Skip to work
+            </a>
+            <CursorOrigin />
+            <Rail />
+            <Hero />
             <main>
-                <Hero />
-                <Projects />
-                <Achievements />
-                <Skills />
+                <Timeline />
+                {PROJECTS.map((project) => (
+                    <Project key={project.id} project={project} />
+                ))}
+                <Tools />
+                <About />
                 <Contact />
             </main>
-
-            <Footer />
-        </div>
+        </>
     );
 }
